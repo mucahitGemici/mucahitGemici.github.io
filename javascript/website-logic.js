@@ -150,11 +150,61 @@ function initBibtexCopy() {
 
 document.addEventListener('DOMContentLoaded', initBibtexCopy);
 
+/* =========================================
+   0d. KEYBOARD AND SCREEN READER SUPPORT
+   The thumbnails are <img> elements with a click handler, so they get the button
+   role, a place in the tab order, and Enter/Space here. Icons are decorative.
+   ========================================= */
+function initAccessibility() {
+    document.querySelectorAll('i.fas, i.fab').forEach((icon) => icon.setAttribute('aria-hidden', 'true'));
+
+    document.querySelectorAll('.thumb').forEach((thumb) => {
+        thumb.setAttribute('role', 'button');
+        thumb.tabIndex = 0;
+        thumb.setAttribute('aria-pressed', String(thumb.classList.contains('active')));
+        thumb.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                thumb.click();
+            }
+        });
+    });
+
+    document.querySelectorAll('.media-toggle-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
+    });
+
+    document.querySelectorAll('.carousel-container').forEach((container) => {
+        const active = container.querySelector('.dot.active');
+        if (active) active.setAttribute('aria-current', 'true');
+
+        const status = document.createElement('p');
+        status.className = 'carousel-status visually-hidden';
+        status.setAttribute('role', 'status');
+        container.appendChild(status);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initAccessibility);
+
+// Tells screen readers which project is now visible, and marks its dot.
+function announceSlide(container, index) {
+    const slides = container.querySelectorAll('.project-slide');
+    container.querySelectorAll('.dot').forEach((dot, i) => {
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+    });
+    const status = container.querySelector('.carousel-status');
+    const title = slides[index] && slides[index].querySelector('h3');
+    if (status && title) status.textContent = `Project ${index + 1} of ${slides.length}: ${title.textContent}`;
+}
+
 // 1. MINI PHOTO GALLERY SWITCHER
 function switchPhoto(mainImgId, clickedThumb) {
     // Update main image
     const mainImg = document.getElementById(mainImgId);
     mainImg.src = clickedThumb.src;
+    mainImg.alt = clickedThumb.alt;
 
     // Manage active styling
     const thumbContainer = clickedThumb.parentNode;
@@ -162,8 +212,10 @@ function switchPhoto(mainImgId, clickedThumb) {
 
     for (let i = 0; i < thumbs.length; i++) {
         thumbs[i].classList.remove('active');
+        thumbs[i].setAttribute('aria-pressed', 'false');
     }
     clickedThumb.classList.add('active');
+    clickedThumb.setAttribute('aria-pressed', 'true');
 }
 
 // 2. MAIN SLIDE MOVER (ARROWS)
@@ -196,6 +248,7 @@ function moveSlide(carouselId, direction) {
     // Show new slide & dot
     slides[newIndex].classList.add('active');
     if (dots[newIndex]) dots[newIndex].classList.add('active');
+    announceSlide(container, newIndex);
 }
 
 // 3. DOT NAVIGATION
@@ -218,6 +271,7 @@ function currentSlide(carouselId, index) {
     // Activate selected
     if (slides[index]) slides[index].classList.add('active');
     if (dots[index]) dots[index].classList.add('active');
+    announceSlide(container, index);
 }
 
 // 4. HELPER: STOP MEDIA (VIDEOS & IFRAMES)
@@ -299,9 +353,13 @@ function toggleUpdates() {
     const allBtns = btnGroup.querySelectorAll('.media-toggle-btn');
 
     // 4. RESET: Remove active class from all buttons
-    allBtns.forEach(b => b.classList.remove('active'));
+    allBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+    });
     // Set clicked button to active
     btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
 
     // 5. TOGGLE LOGIC
     if (viewType === 'video') {
@@ -353,7 +411,12 @@ function toggleUpdates() {
         const yOffset = -100; 
         const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
 
-        window.scrollTo({top: y, behavior: 'smooth'});
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({top: y, behavior: reduceMotion ? 'auto' : 'smooth'});
+
+        // Move keyboard focus too, so the next Tab continues from this section.
+        targetElement.tabIndex = -1;
+        targetElement.focus({ preventScroll: true });
     } else {
         console.error("Could not find section:", targetId);
     }

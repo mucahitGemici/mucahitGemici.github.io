@@ -8,8 +8,9 @@
     --nav-bg: #2E3440;         /* Dark Slate */
     --text-main: #2E3440;      /* Dark Text */
     --text-light: #4C566A;     /* Gray Text */
-    --accent: #5E81AC;         /* Muted Blue */
-    --accent-hover: #81A1C1;   /* Lighter Blue */
+    --accent: #4A6B93;         /* Muted Blue, 5.5:1 on white */
+    --accent-hover: #3B5A80;   /* Darker Blue, 7.1:1 on white */
+    --nav-accent: #81A1C1;     /* Lighter Blue, only for the dark navigation bar */
     --border: #D8DEE9;         /* Border Gray */
 }
 
@@ -95,7 +96,7 @@ nav a {
 nav a:hover, nav a.active {
     color: #fff;
     text-decoration: none;
-    border-bottom: 2px solid var(--accent-hover);
+    border-bottom: 2px solid var(--nav-accent);
 }
 
 /* =========================================
@@ -172,7 +173,9 @@ h1 {
 .hero-interests { flex: 0.9; }
 .hero-updates { flex: 1.1; }
 
-.hero-col h3 {
+.hero-col h2 {
+    padding-bottom: 0;
+    border-bottom: none;
     margin-top: 0;
     margin-bottom: 15px;
     color: var(--text-main);
@@ -253,8 +256,8 @@ h1 {
 .social-links { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
 .hero-btn.linkedin { background-color: #0077b5; color: white; border: 2px solid #0077b5; }
 .hero-btn.linkedin:hover { background-color: #005582; border-color: #005582; }
-.hero-btn.scholar { background-color: #4285F4; color: white; border: 2px solid #4285F4; }
-.hero-btn.scholar:hover { background-color: #3367d6; border-color: #3367d6; }
+.hero-btn.scholar { background-color: #1A66D2; color: white; border: 2px solid #1A66D2; }
+.hero-btn.scholar:hover { background-color: #1450A8; border-color: #1450A8; }
 
 /* NAVIGATION ARROW BUTTONS (Tall & Narrow) */
 .nav-btn {
@@ -478,14 +481,14 @@ hr { border: 0; height: 1px; background: var(--border); margin: 2rem 0; }
 .hero-interests .hero-interest-list { flex: 1; align-content: space-evenly; }
 .email-text { font-size: 0.9rem; color: var(--text-light); margin-top: -10px; }
 
-.tag { display: inline-block; font-size: 0.85rem; color: #6c757d; background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; margin-top: 5px; font-weight: 500; }
+.tag { display: inline-block; font-size: 0.85rem; color: #5C6570; background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; margin-top: 5px; font-weight: 500; }
 .tag::before { content: "# "; color: #adb5bd; font-weight: normal; }
 .tech-stack-row { font-size: 0.9rem; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
 .mini-tag { display: inline-block; background-color: white; border: 1px solid #d1d5db; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 500; margin-right: 5px; }
 
 /* Badges */
 .stat-box { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; padding: 8px 12px; font-size: 0.85rem; font-weight: bold; color: var(--text-main); display: flex; align-items: center; gap: 8px; flex: 1; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-.stat-box.achievement { background-color: #fffbe6 !important; border: 1px solid #f1c40f !important; color: #9a7d0a !important; }
+.stat-box.achievement { background-color: #fffbe6 !important; border: 1px solid #f1c40f !important; color: #7A6200 !important; }
 .stat-box.achievement i { color: #f39c12 !important; }
 .stat-box.info { background-color: #eaf6ff !important; border: 1px solid #3498db !important; color: #154360 !important; }
 .stat-box.info i { color: #2980b9 !important; }
@@ -625,7 +628,7 @@ hr { border: 0; height: 1px; background: var(--border); margin: 2rem 0; }
 .dot {
     width: 12px;
     height: 12px;
-    background-color: #d1d5db; /* Light Grey */
+    background-color: #8A93A3; /* 3.1:1 on white */
     border-radius: 50%;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -1154,7 +1157,7 @@ hr.cv-divider {
 }
 
 .cv-org .loc {
-    color: #9CA3AF;
+    color: #667085;
     font-weight: 400;
     font-size: 0.9rem;
 }
@@ -1244,7 +1247,7 @@ hr.cv-divider {
     margin-bottom: 10px;
 }
 
-.skill-card h4 {
+.skill-card h3 {
     font-size: 1rem;
     margin: 0 0 10px 0;
     color: var(--text-main);
@@ -1301,12 +1304,12 @@ hr.cv-divider {
 
 .theme-toggle:hover {
     color: #fff;
-    border-color: var(--accent-hover);
+    border-color: var(--nav-accent);
     background-color: rgba(216, 222, 233, 0.12);
 }
 
 .theme-toggle:focus-visible {
-    outline: 2px solid var(--accent-hover);
+    outline: 2px solid var(--nav-accent);
     outline-offset: 2px;
 }
 
@@ -1331,6 +1334,7 @@ hr.cv-divider {
     --text-light: #C8D0DC;
     --accent: #88C0D0;
     --accent-hover: #8FBCBB;
+    --nav-accent: #8FBCBB;
     --border: #3B4252;
 
     /* Local helpers used only by the dark overrides below. */
@@ -1416,7 +1420,7 @@ hr.cv-divider {
 /* CV timeline & cards */
 [data-theme="dark"] .timeline-wrapper::before { background: var(--border-soft); }
 [data-theme="dark"] .cv-item::before { background: var(--card-bg); }
-[data-theme="dark"] .cv-org .loc { color: #8B93A3; }
+[data-theme="dark"] .cv-org .loc { color: #A3ABBA; }
 [data-theme="dark"] .section-icon { background: #3B4252; }
 [data-theme="dark"] .skill-card { background: var(--surface-alt); border-color: var(--border-soft); }
 [data-theme="dark"] .skill-card:hover { background: #3B4252; border-color: var(--accent); }
@@ -1435,7 +1439,7 @@ hr.cv-divider {
    Scoped away from .active / .featured: those set their own background at the
    same specificity as a bare [data-theme] .dot, and this block is later in the
    file, so an unscoped rule would win over them. */
-[data-theme="dark"] .dot:not(.active):not(.featured) { background-color: #4C566A; }
+[data-theme="dark"] .dot:not(.active):not(.featured) { background-color: #8B93A3; }
 
 /* Buttons that sit on light surfaces in the light theme */
 /* GitHub has no brand colour that reads as "active" on a dark card: its near-black
@@ -1696,4 +1700,63 @@ strong, b {
 
 @media (max-width: 600px) {
     .cite-bibtex { font-size: 0.76rem; padding: 0.75rem; }
+}
+
+/* =========================================
+   19. ACCESSIBILITY (WCAG 2.1 AA)
+   Skip link, visible keyboard focus, underlined links inside text, stronger
+   outlines for the carousel dots, and reduced motion.
+   ========================================= */
+html { scroll-padding-top: 90px; } /* keeps focused items out from under the sticky nav */
+
+.skip-link {
+    position: absolute;
+    left: 10px;
+    top: -60px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background: #FFFFFF;
+    color: #2E3440;
+    border-radius: 0 0 6px 6px;
+    font-weight: 600;
+}
+.skip-link:focus { top: 0; color: #2E3440; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+a:focus-visible,
+button:focus-visible,
+.thumb:focus-visible,
+.cite-bibtex:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+nav a:focus-visible { outline-color: var(--nav-accent); }
+.thumb:focus-visible { opacity: 1; outline-offset: -3px; }
+main:focus, section[tabindex="-1"]:focus { outline: none; }
+
+/* Links inside sentences must not be marked by colour alone. */
+.content-section p > a:not([class]),
+.cite-formatted a { text-decoration: underline; }
+.publication-back > a { text-decoration: none !important; }
+
+/* #f1c40f alone is 1.7:1 on white, so the ring needs a darker gold there. */
+.dot.featured, .dot.featured.active { border-color: #A67C00; }
+[data-theme="dark"] .dot.featured,
+[data-theme="dark"] .dot.featured.active { border-color: #f1c40f; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

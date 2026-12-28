@@ -26,18 +26,19 @@
             })();
         </script>
 
-        <link rel="stylesheet" href="css/new_style_2.css?v=9">
+        <link rel="stylesheet" href="css/new_style_2.css?v=10">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <script src="javascript/website-logic.js?v=9"></script>
+        <script src="javascript/website-logic.js?v=10"></script>
         <link rel="icon" type="image/png" href="website-images/Icon.png">
         <link rel="apple-touch-icon" href="website-images/Icon.png">
     </head>
 
     <body>
+        <a href="#main-content" class="skip-link">Skip to main content</a>
         <nav>
             <div class="nav-container">
                 <a href="index.html" class="logo">
-                    <img src="website-images/Icon.png" alt="Logo">
+                    <img src="website-images/Icon.png" alt="">
                     Gemici
                 </a>
                 <div class="nav-right">
@@ -45,7 +46,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="experience.html">Experience</a></li>
                         <li><a href="publications.html">Publications</a></li>
-                        <li><a href="projects.html" class="active">Projects</a></li>
+                        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
                     </ul>
                     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme">
                         <i class="fas fa-moon"></i>
@@ -60,17 +61,17 @@
             </div>
 
             <div class="hero-btn-group">
-                <a onclick="scrollToSection('academic-projects')" class="hero-btn academic" style="cursor: pointer;">
+                <a href="#academic-projects-desktop" onclick="scrollToSection('academic-projects'); return false;" class="hero-btn academic" style="cursor: pointer;">
                     <i class="fas fa-graduation-cap"></i> Academic Research
                 </a>
                 
-                <a onclick="scrollToSection('game-projects')" class="hero-btn games" style="cursor: pointer;">
+                <a href="#game-projects-desktop" onclick="scrollToSection('game-projects'); return false;" class="hero-btn games" style="cursor: pointer;">
                     <i class="fas fa-gamepad"></i> Game Development
                 </a>
             </div>
         </header>
 
-        <main> 
+        <main id="main-content" tabindex="-1"> 
 
             <div class="desktop-view-container">
                 <section class="content-section" id="academic-projects-desktop">
@@ -78,7 +79,7 @@
                     
                     <div class="carousel-container" id="research-carousel">
                         
-                        <button class="nav-btn prev" onclick="moveSlide('research-carousel', -1)">&#10094;</button>
+                        <button type="button" class="nav-btn prev" aria-label="Previous project" onclick="moveSlide('research-carousel', -1)">&#10094;</button>
     
                         <div class="slides-wrapper">
 
@@ -86,17 +87,17 @@
                                 <div class="slide-gallery">
 
                                     <div class="video-view media-view">
-                                        <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/B28v0jwQiA4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                        <iframe title="Video: Modeling Across Realities (MAR): Extending Desktop 3D Modeling with Augmented Reality" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/B28v0jwQiA4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                                     </div>
 
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="mar-main-img" src="website-images/mar/mar-1.jpg" alt="Main view">
+                                            <img id="mar-main-img" src="website-images/mar/mar-1.jpg" alt="A 3D truck model floating in AR above the keyboard, in front of two monitors that show the same model">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/mar/mar-1.jpg" class="thumb active" onclick="switchPhoto('mar-main-img', this)">
-                                            <img src="website-images/mar/mar-2.jpg" class="thumb" onclick="switchPhoto('mar-main-img', this)">
-                                            <img src="website-images/mar/mar-3.jpg" class="thumb" onclick="switchPhoto('mar-main-img', this)">
+                                            <img src="website-images/mar/mar-1.jpg" alt="A 3D truck model floating in AR above the keyboard, in front of two monitors that show the same model" class="thumb active" onclick="switchPhoto('mar-main-img', this)">
+                                            <img src="website-images/mar/mar-2.jpg" alt="A cube in the desktop 3D software and the same cube shown larger in AR, both circled in red" class="thumb" onclick="switchPhoto('mar-main-img', this)">
+                                            <img src="website-images/mar/mar-3.jpg" alt="An AR menu with model information floating in the room, with a hand pointing at it" class="thumb" onclick="switchPhoto('mar-main-img', this)">
                                         </div>
                                     </div>
 
@@ -124,17 +125,17 @@
                                 <div class="slide-gallery">
 
                                     <div class="video-view media-view">
-                                        <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/CbKt0w4SDFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                        <iframe title="Video: Crossing Realities Has a Cost: Evaluating AR Second Screens for AI-Assisted Desktop Authoring" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/CbKt0w4SDFM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                                     </div>
 
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="cr-main-img" src="website-images/crossing-realities/crossing-realities-1.jpg" alt="Main view">
+                                            <img id="cr-main-img" src="website-images/crossing-realities/crossing-realities-1.jpg" alt="An AR panel with a prompt box for the AI assistant, next to a desktop monitor, while the user types on the keyboard">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/crossing-realities/crossing-realities-1.jpg" class="thumb active" onclick="switchPhoto('cr-main-img', this)">
-                                            <img src="website-images/crossing-realities/crossing-realities-2.jpg" class="thumb" onclick="switchPhoto('cr-main-img', this)">
-                                            <img src="website-images/crossing-realities/crossing-realities-3.jpg" class="thumb" onclick="switchPhoto('cr-main-img', this)">
+                                            <img src="website-images/crossing-realities/crossing-realities-1.jpg" alt="An AR panel with a prompt box for the AI assistant, next to a desktop monitor, while the user types on the keyboard" class="thumb active" onclick="switchPhoto('cr-main-img', this)">
+                                            <img src="website-images/crossing-realities/crossing-realities-2.jpg" alt="System diagram: the AR app in Unity exchanges text and mouse events with a Python backend and the desktop workspace, which the user controls with keyboard and mouse" class="thumb" onclick="switchPhoto('cr-main-img', this)">
+                                            <img src="website-images/crossing-realities/crossing-realities-3.jpg" alt="An AR chat window with a question and the AI assistant's answer, next to a desktop monitor" class="thumb" onclick="switchPhoto('cr-main-img', this)">
                                         </div>
                                     </div>
 
@@ -162,20 +163,20 @@
                                 <div class="slide-gallery">
 
                                     <div class="video-view media-view">
-                                        <video class="main-media lazy-media" muted loop playsinline controls>
+                                        <video aria-label="Video: Before hands disappear: Effect of early warning visual feedback method for hand tracking failures in virtual reality" class="main-media lazy-media" muted loop playsinline controls>
                                             <source data-src="website-videos/feedback-visual-video.mp4">
                                         </video>
                                     </div>
                         
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="p1-main-img" src="website-images/feedback-visual/feedback-1.png" alt="Main view">
+                                            <img id="p1-main-img" src="website-images/feedback-visual/feedback-1.png" alt="Two VR views of the hands: with a low risk and with a high risk of one hand hiding the other">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/feedback-visual/feedback-1.png" class="thumb active" onclick="switchPhoto('p1-main-img', this)">
-                                            <img src="website-images/feedback-visual/feedback-2.png" class="thumb" onclick="switchPhoto('p1-main-img', this)">
-                                            <img src="website-images/feedback-visual/feedback-3.png" class="thumb" onclick="switchPhoto('p1-main-img', this)">
-                                            <img src="website-images/feedback-visual/feedback-4.png" class="thumb" onclick="switchPhoto('p1-main-img', this)">
+                                            <img src="website-images/feedback-visual/feedback-1.png" alt="Two VR views of the hands: with a low risk and with a high risk of one hand hiding the other" class="thumb active" onclick="switchPhoto('p1-main-img', this)">
+                                            <img src="website-images/feedback-visual/feedback-2.png" alt="The three visual warnings: low light, hands not visible, and hands hiding each other" class="thumb" onclick="switchPhoto('p1-main-img', this)">
+                                            <img src="website-images/feedback-visual/feedback-3.png" alt="Two VR tasks that simulate the errors: hands hiding each other, and hands out of view" class="thumb" onclick="switchPhoto('p1-main-img', this)">
+                                            <img src="website-images/feedback-visual/feedback-4.png" alt="Where each of the three visual warnings appears in the VR scene" class="thumb" onclick="switchPhoto('p1-main-img', this)">
                                         </div>
                                     </div>
                         
@@ -206,19 +207,19 @@
                                 <div class="slide-gallery">
                 
                                     <div class="video-view media-view">
-                                        <video class="main-media lazy-media" muted loop playsinline controls>
+                                        <video aria-label="Video: Gaze Analysis in Early Warning Visual Feedback System for Hand Tracking Failures in Virtual Reality" class="main-media lazy-media" muted loop playsinline controls>
                                             <source data-src="website-videos/feedback-gaze.mp4">
                                         </video>
                                     </div>
                         
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="p2-main-img" src="website-images/feedback-gaze/feedback-gaze-1.png" alt="Main view">
+                                            <img id="p2-main-img" src="website-images/feedback-gaze/feedback-gaze-1.png" alt="The VR sorting task: colored shapes in a tray, a second tray with the target places, and a counter of remaining objects">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/feedback-gaze/feedback-gaze-1.png" class="thumb active" onclick="switchPhoto('p2-main-img', this)">
-                                            <img src="website-images/feedback-gaze/feedback-gaze-2.png" class="thumb" onclick="switchPhoto('p2-main-img', this)">
-                                            <img src="website-images/feedback-gaze/feedback-gaze-3.png" class="thumb" onclick="switchPhoto('p2-main-img', this)">
+                                            <img src="website-images/feedback-gaze/feedback-gaze-1.png" alt="The VR sorting task: colored shapes in a tray, a second tray with the target places, and a counter of remaining objects" class="thumb active" onclick="switchPhoto('p2-main-img', this)">
+                                            <img src="website-images/feedback-gaze/feedback-gaze-2.png" alt="Timeline chart: the first look at the feedback came after 2.695 seconds and lasted 0.72 seconds" class="thumb" onclick="switchPhoto('p2-main-img', this)">
+                                            <img src="website-images/feedback-gaze/feedback-gaze-3.png" alt="Chart: the number of fixations falls from about 72 to almost zero as the feedback is repeated 15 times" class="thumb" onclick="switchPhoto('p2-main-img', this)">
                                         </div>
                                     </div>
                         
@@ -249,17 +250,17 @@
                                 <div class="slide-gallery">
                 
                                     <div class="video-view media-view">
-                                        <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/N1DnMK9Q-sE?si=MaPutTEUx4ooVi0I" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                        <iframe title="Video: Object Speed Control with a Signed Distance Field for Distant Mid-Air Object Manipulation in Virtual Reality" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/N1DnMK9Q-sE?si=MaPutTEUx4ooVi0I" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                                     </div>
                         
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="p3-main-img" src="website-images/sdf/sdf-1.png" alt="Main view">
+                                            <img id="p3-main-img" src="website-images/sdf/sdf-1.png" alt="Six stages of moving a ring along a curved wire in VR, with the number of hits on a sign">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/sdf/sdf-1.png" class="thumb active" onclick="switchPhoto('p3-main-img', this)">
-                                            <img src="website-images/sdf/sdf-2.png" class="thumb" onclick="switchPhoto('p3-main-img', this)">
-                                            <img src="website-images/sdf/sdf-3.png" class="thumb" onclick="switchPhoto('p3-main-img', this)">
+                                            <img src="website-images/sdf/sdf-1.png" alt="Six stages of moving a ring along a curved wire in VR, with the number of hits on a sign" class="thumb active" onclick="switchPhoto('p3-main-img', this)">
+                                            <img src="website-images/sdf/sdf-2.png" alt="Close-up of the yellow ring around the curved wire in VR" class="thumb" onclick="switchPhoto('p3-main-img', this)">
+                                            <img src="website-images/sdf/sdf-3.png" alt="Chart: the speed factor rises from almost 0 to 1 as the distance grows to about 11 cm, then stays at 1" class="thumb" onclick="switchPhoto('p3-main-img', this)">
                                         </div>
                                     </div>
                         
@@ -287,18 +288,18 @@
                                 <div class="slide-gallery">
                 
                                     <div class="video-view media-view">
-                                        <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/Ds8FF037uS4?si=Im_2WJ6v1DrNmQb1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                        <iframe title="Video: MuscleNET: Smart Predictive Analysis for Muscular Activity Using Wearable Sensors" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/Ds8FF037uS4?si=Im_2WJ6v1DrNmQb1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                                     </div>
                         
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="p4-main-img" src="website-images/muscle-net/muscle-net-1.jpeg" alt="Main view">
+                                            <img id="p4-main-img" src="website-images/muscle-net/muscle-net-1.jpeg" alt="Award ceremony: people holding certificates on stage, one of them speaking into a microphone">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/muscle-net/muscle-net-1.jpeg" class="thumb active" onclick="switchPhoto('p4-main-img', this)">
-                                            <img src="website-images/muscle-net/muscle-net-2.jpeg" class="thumb" onclick="switchPhoto('p4-main-img', this)">
-                                            <img src="website-images/muscle-net/muscle-net-3.jpeg" class="thumb" onclick="switchPhoto('p4-main-img', this)">
-                                            <img src="website-images/muscle-net/muscle-net-4.jpeg" class="thumb" onclick="switchPhoto('p4-main-img', this)">
+                                            <img src="website-images/muscle-net/muscle-net-1.jpeg" alt="Award ceremony: people holding certificates on stage, one of them speaking into a microphone" class="thumb active" onclick="switchPhoto('p4-main-img', this)">
+                                            <img src="website-images/muscle-net/muscle-net-2.jpeg" alt="Circuit diagram: a MyoWare muscle sensor, a battery, a buzzer and a Bluetooth module connected to a microcontroller" class="thumb" onclick="switchPhoto('p4-main-img', this)">
+                                            <img src="website-images/muscle-net/muscle-net-3.jpeg" alt="Inside of the device: a battery and a wired circuit board in a black case" class="thumb" onclick="switchPhoto('p4-main-img', this)">
+                                            <img src="website-images/muscle-net/muscle-net-4.jpeg" alt="The circuit board with the Arduino Nano, the Bluetooth module and the buzzer" class="thumb" onclick="switchPhoto('p4-main-img', this)">
                                         </div>
                                     </div>
                         
@@ -327,15 +328,15 @@
     
                         </div>
     
-                        <button class="nav-btn next" onclick="moveSlide('research-carousel', 1)">&#10095;</button>
+                        <button type="button" class="nav-btn next" aria-label="Next project" onclick="moveSlide('research-carousel', 1)">&#10095;</button>
     
                         <div class="carousel-dots">
-                            <span class="dot active" onclick="currentSlide('research-carousel', 0)"></span>
-                            <span class="dot" onclick="currentSlide('research-carousel', 1)"></span>
-                            <span class="dot featured" onclick="currentSlide('research-carousel', 2)" data-title="Google Funded"></span>
-                            <span class="dot featured" onclick="currentSlide('research-carousel', 3)" data-title="Google Funded"></span>
-                            <span class="dot" onclick="currentSlide('research-carousel', 4)"></span>
-                            <span class="dot featured" onclick="currentSlide('research-carousel', 5)" data-title="Award Winner"></span>
+                            <button type="button" class="dot active" onclick="currentSlide('research-carousel', 0)" aria-label="Show project 1: Modeling Across Realities (MAR): Extending Desktop 3D Modeling with Augmented Reality"></button>
+                            <button type="button" class="dot" onclick="currentSlide('research-carousel', 1)" aria-label="Show project 2: Crossing Realities Has a Cost: Evaluating AR Second Screens for AI-Assisted Desktop Authoring"></button>
+                            <button type="button" class="dot featured" onclick="currentSlide('research-carousel', 2)" data-title="Google Funded" aria-label="Show project 3: Before hands disappear: Effect of early warning visual feedback method for hand tracking failures in virtual reality"></button>
+                            <button type="button" class="dot featured" onclick="currentSlide('research-carousel', 3)" data-title="Google Funded" aria-label="Show project 4: Gaze Analysis in Early Warning Visual Feedback System for Hand Tracking Failures in Virtual Reality"></button>
+                            <button type="button" class="dot" onclick="currentSlide('research-carousel', 4)" aria-label="Show project 5: Object Speed Control with a Signed Distance Field for Distant Mid-Air Object Manipulation in Virtual Reality"></button>
+                            <button type="button" class="dot featured" onclick="currentSlide('research-carousel', 5)" data-title="Award Winner" aria-label="Show project 6: MuscleNET: Smart Predictive Analysis for Muscular Activity Using Wearable Sensors"></button>
                         </div>
                     </div>
                 </section>
@@ -345,14 +346,14 @@
                     
                     <div class="carousel-container" id="games-carousel">
                         
-                        <button class="nav-btn prev" onclick="moveSlide('games-carousel', -1)">&#10094;</button>
+                        <button type="button" class="nav-btn prev" aria-label="Previous project" onclick="moveSlide('games-carousel', -1)">&#10094;</button>
     
                         <div class="slides-wrapper">
     
                             <div class="project-slide active">
                                 <div class="slide-gallery">
                                     <div class="video-view media-view">
-                                        <video class="main-media lazy-media" width="400" muted loop playsinline controls>
+                                        <video aria-label="Video: Garbage Vacuumer" class="main-media lazy-media" width="400" muted loop playsinline controls>
                                             <source data-src="website-videos/garbage-vacuumer-video.mp4">
                                         </video>
                                     </div>
@@ -394,7 +395,7 @@
                             <div class="project-slide">
                                 <div class="slide-gallery">
                                     <div class="video-view media-view">
-                                        <video class="main-media lazy-media" width="400" muted loop playsinline controls>
+                                        <video aria-label="Video: Shoot &amp; Cover" class="main-media lazy-media" width="400" muted loop playsinline controls>
                                             <source data-src="website-videos/shoot-and-cover-video.mp4">
                                         </video>
                                     </div>
@@ -435,7 +436,7 @@
                             <div class="project-slide">
                                 <div class="slide-gallery">
                                     <div class="video-view media-view">
-                                        <video class="main-media lazy-media" width="370" muted loop playsinline controls>
+                                        <video aria-label="Video: Sky Surfer" class="main-media lazy-media" width="370" muted loop playsinline controls>
                                             <source data-src="website-videos/sky-surfer-video.mp4" type="video/mp4">
                                         </video>
                                     </div>
@@ -473,7 +474,7 @@
                             <div class="project-slide">
                                 <div class="slide-gallery">
                                     <div class="video-view media-view">
-                                        <video class="main-media lazy-media" width="370" muted loop playsinline controls>
+                                        <video aria-label="Video: Tower Climber" class="main-media lazy-media" width="370" muted loop playsinline controls>
                                             <source data-src="website-videos/tower-climber-video.mp4" type="video/mp4">
                                         </video>
                                     </div>
@@ -510,7 +511,7 @@
                             <div class="project-slide">
                                 <div class="slide-gallery">
                                     <div class="video-view media-view">
-                                        <video class="main-media lazy-media" width="370" muted loop playsinline controls>
+                                        <video aria-label="Video: Reach the Space" class="main-media lazy-media" width="370" muted loop playsinline controls>
                                             <source data-src="website-videos/reach-the-space-video.mp4" type="video/mp4">
                                         </video>
                                     </div>
@@ -549,18 +550,18 @@
                                 <div class="slide-gallery">
                                     
                                     <div class="video-view media-view">
-                                        <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/LmWDfNjuaUQ" title="Castle Defender Gameplay" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                        <iframe title="Video: Castle Defender" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/LmWDfNjuaUQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                                     </div>
                         
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="g1-main-img" src="website-images/castle-defender/castle-defender-1.jpeg" alt="Main view">
+                                            <img id="g1-main-img" src="website-images/castle-defender/castle-defender-1.jpeg" alt="The ammo shop sign in the game, with weapons and prices">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/castle-defender/castle-defender-1.jpeg" class="thumb active" onclick="switchPhoto('g1-main-img', this)">
-                                            <img src="website-images/castle-defender/castle-defender-2.jpeg" class="thumb" onclick="switchPhoto('g1-main-img', this)">
-                                            <img src="website-images/castle-defender/castle-defender-3.jpeg" class="thumb" onclick="switchPhoto('g1-main-img', this)">
-                                            <img src="website-images/castle-defender/castle-defender-4.jpeg" class="thumb" onclick="switchPhoto('g1-main-img', this)">
+                                            <img src="website-images/castle-defender/castle-defender-1.jpeg" alt="The ammo shop sign in the game, with weapons and prices" class="thumb active" onclick="switchPhoto('g1-main-img', this)">
+                                            <img src="website-images/castle-defender/castle-defender-2.jpeg" alt="First-person view of aiming a red weapon near wooden barricades" class="thumb" onclick="switchPhoto('g1-main-img', this)">
+                                            <img src="website-images/castle-defender/castle-defender-3.jpeg" alt="First-person view of an explosion near a wooden tower" class="thumb" onclick="switchPhoto('g1-main-img', this)">
+                                            <img src="website-images/castle-defender/castle-defender-4.jpeg" alt="First-person view from the castle wall, with a soldier in green nearby" class="thumb" onclick="switchPhoto('g1-main-img', this)">
                                         </div>
                                     </div>
                         
@@ -614,19 +615,19 @@
                                 <div class="slide-gallery">
                                     
                                     <div class="video-view media-view">
-                                        <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/UW2Ix0SxIMY?si=x9TMgSY8NIXPoXkH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                        <iframe title="Video: The Arena" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/UW2Ix0SxIMY?si=x9TMgSY8NIXPoXkH" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                                     </div>
                         
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="g2-main-img" src="website-images/the-arena/the-arena-1.png" alt="Main view">
+                                            <img id="g2-main-img" src="website-images/the-arena/the-arena-1.png" alt="The entrance of the arena at night, with torches and banners">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/the-arena/the-arena-1.png" class="thumb active" onclick="switchPhoto('g2-main-img', this)">
-                                            <img src="website-images/the-arena/the-arena-2.png" class="thumb" onclick="switchPhoto('g2-main-img', this)">
-                                            <img src="website-images/the-arena/the-arena-3.png" class="thumb" onclick="switchPhoto('g2-main-img', this)">
-                                            <img src="website-images/the-arena/the-arena-4.png" class="thumb" onclick="switchPhoto('g2-main-img', this)">
-                                            <img src="website-images/the-arena/the-arena-5.png" class="thumb" onclick="switchPhoto('g2-main-img', this)">
+                                            <img src="website-images/the-arena/the-arena-1.png" alt="The entrance of the arena at night, with torches and banners" class="thumb active" onclick="switchPhoto('g2-main-img', this)">
+                                            <img src="website-images/the-arena/the-arena-2.png" alt="Fighting an armored enemy with a glowing purple weapon" class="thumb" onclick="switchPhoto('g2-main-img', this)">
+                                            <img src="website-images/the-arena/the-arena-3.png" alt="An armored character in front of the wooden club building" class="thumb" onclick="switchPhoto('g2-main-img', this)">
+                                            <img src="website-images/the-arena/the-arena-4.png" alt="An armored character in the village outside the arena" class="thumb" onclick="switchPhoto('g2-main-img', this)">
+                                            <img src="website-images/the-arena/the-arena-5.png" alt="The market menu, with a shield and a blue sword to choose from" class="thumb" onclick="switchPhoto('g2-main-img', this)">
                                         </div>
                                     </div>
                         
@@ -694,14 +695,14 @@
                         
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="g3-main-img" src="website-images/the-wizard/the-wizard-images-1.png" alt="Main view">
+                                            <img id="g3-main-img" src="website-images/the-wizard/the-wizard-images-1.png" alt="A fight in a dark cave, with balls of fire in the air">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/the-wizard/the-wizard-images-1.png" class="thumb active" onclick="switchPhoto('g3-main-img', this)">
-                                            <img src="website-images/the-wizard/the-wizard-images-2.png" class="thumb" onclick="switchPhoto('g3-main-img', this)">
-                                            <img src="website-images/the-wizard/the-wizard-images-3.png" class="thumb" onclick="switchPhoto('g3-main-img', this)">
-                                            <img src="website-images/the-wizard/the-wizard-images-4.png" class="thumb" onclick="switchPhoto('g3-main-img', this)">
-                                            <img src="website-images/the-wizard/the-wizard-images-5.png" class="thumb" onclick="switchPhoto('g3-main-img', this)">
+                                            <img src="website-images/the-wizard/the-wizard-images-1.png" alt="A fight in a dark cave, with balls of fire in the air" class="thumb active" onclick="switchPhoto('g3-main-img', this)">
+                                            <img src="website-images/the-wizard/the-wizard-images-2.png" alt="The wizard on a wooden bridge in a dark cave" class="thumb" onclick="switchPhoto('g3-main-img', this)">
+                                            <img src="website-images/the-wizard/the-wizard-images-3.png" alt="A fight in a dark cave, with purple crystals on the ground" class="thumb" onclick="switchPhoto('g3-main-img', this)">
+                                            <img src="website-images/the-wizard/the-wizard-images-4.png" alt="The wizard casting a spell with white sparks, between colored crystals" class="thumb" onclick="switchPhoto('g3-main-img', this)">
+                                            <img src="website-images/the-wizard/the-wizard-images-5.png" alt="The spell menu, titled Choose Wisely, with spells for the left and right mouse buttons" class="thumb" onclick="switchPhoto('g3-main-img', this)">
                                         </div>
                                     </div>
                         
@@ -750,18 +751,18 @@
                                 <div class="slide-gallery">
                                     <div class="image-view media-view">
                                         <div class="photo-viewer-main">
-                                            <img id="nm-main-img" src="website-images/teknofest-1.jpeg" alt="Main view">
+                                            <img id="nm-main-img" src="website-images/teknofest-1.jpeg" alt="A person playing the game at a Teknofest booth, with the game on two wall screens">
                                         </div>
                                         
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/teknofest-1.jpeg" class="thumb active" onclick="switchPhoto('nm-main-img', this)">
+                                            <img src="website-images/teknofest-1.jpeg" alt="A person playing the game at a Teknofest booth, with the game on two wall screens" class="thumb active" onclick="switchPhoto('nm-main-img', this)">
                                             
-                                            <img src="website-images/nextmind-blogpost.jpeg" class="thumb" onclick="switchPhoto('nm-main-img', this)" alt="Teknofest Exhibition">
+                                            <img src="website-images/nextmind-blogpost.jpeg" alt="NextMind blog post about Mucahit Gemici and the tic-tac-toe prototype" class="thumb" onclick="switchPhoto('nm-main-img', this)">
                                             
-                                            <img src="website-images/nextmind-blogpost-2.jpeg" class="thumb" onclick="switchPhoto('nm-main-img', this)" alt="NextMind Feature">
-                                            <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-1.png" class="thumb" onclick="switchPhoto('nm-main-img', this)">
-                                            <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-2.png" class="thumb" onclick="switchPhoto('nm-main-img', this)">
-                                            <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-3.png" class="thumb" onclick="switchPhoto('nm-main-img', this)">
+                                            <img src="website-images/nextmind-blogpost-2.jpeg" alt="NextMind blog post about the platformer game, with download buttons for both games" class="thumb" onclick="switchPhoto('nm-main-img', this)">
+                                            <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-1.png" alt="The main character in a wheelchair, with a flying obstacle above" class="thumb" onclick="switchPhoto('nm-main-img', this)">
+                                            <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-2.png" alt="The main character in a wheelchair in front of a large dark cube with pink corners" class="thumb" onclick="switchPhoto('nm-main-img', this)">
+                                            <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-3.png" alt="The main character in a wheelchair on a platform, with a large rock behind" class="thumb" onclick="switchPhoto('nm-main-img', this)">
                                         </div>
                                     </div>
                                     <div class="game-stats-grid">
@@ -808,15 +809,15 @@
                                 <div class="slide-gallery">
                                     <div class="image-view media-view">
                                         <div class="photo-viewer-main">
-                                            <img id="ttt-main-img" src="website-images/nextmind-blogpost.jpeg" alt="Main view">
+                                            <img id="ttt-main-img" src="website-images/nextmind-blogpost.jpeg" alt="NextMind blog post about Mucahit Gemici and the tic-tac-toe prototype">
                                         </div>
                                         
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/nextmind-blogpost.jpeg" class="thumb active" onclick="switchPhoto('ttt-main-img', this)">
+                                            <img src="website-images/nextmind-blogpost.jpeg" alt="NextMind blog post about Mucahit Gemici and the tic-tac-toe prototype" class="thumb active" onclick="switchPhoto('ttt-main-img', this)">
                                             
-                                            <img src="website-images/tic-tac-toe/tic-tac-toe-1.png" class="thumb" onclick="switchPhoto('ttt-main-img', this)" alt="NextMind Feature">
+                                            <img src="website-images/tic-tac-toe/tic-tac-toe-1.png" alt="The tic-tac-toe board with two blue circles and two red crosses" class="thumb" onclick="switchPhoto('ttt-main-img', this)">
                                             
-                                            <img src="website-images/tic-tac-toe/tic-tac-toe-2.png" class="thumb" onclick="switchPhoto('ttt-main-img', this)">
+                                            <img src="website-images/tic-tac-toe/tic-tac-toe-2.png" alt="The tic-tac-toe board after O wins" class="thumb" onclick="switchPhoto('ttt-main-img', this)">
                                         </div>
                                     </div>
                                     <div class="game-stats-grid">
@@ -859,19 +860,19 @@
                                 <div class="slide-gallery">
                                     
                                     <div class="video-view media-view">
-                                        <video class="main-media lazy-media" muted loop playsinline controls>
+                                        <video aria-label="Video: Game Modelled by AI" class="main-media lazy-media" muted loop playsinline controls>
                                             <source data-src="website-videos/game-modelled-by-ai.mp4" type="video/mp4">
                                         </video>
                                     </div>
                             
                                     <div class="image-view media-view hidden-view">
                                         <div class="photo-viewer-main">
-                                            <img id="ai-main" src="website-images/game-modelled-by-ai/game-modelled-by-ai-2.png" alt="Main view">
+                                            <img id="ai-main" src="website-images/game-modelled-by-ai/game-modelled-by-ai-2.png" alt="The spaceship flying between floating objects modelled by AI">
                                         </div>
                                         <div class="photo-thumbnails">
-                                            <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-2.png" class="thumb active" onclick="switchPhoto('ai-main', this)">
-                                            <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-1.png" class="thumb" onclick="switchPhoto('ai-main', this)">
-                                            <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-3.png" class="thumb" onclick="switchPhoto('ai-main', this)">
+                                            <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-2.png" alt="The spaceship flying between floating objects modelled by AI" class="thumb active" onclick="switchPhoto('ai-main', this)">
+                                            <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-1.png" alt="A game character modelled by AI, with a greeting in Turkish" class="thumb" onclick="switchPhoto('ai-main', this)">
+                                            <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-3.png" alt="The spaceship shooting an object, with an explosion" class="thumb" onclick="switchPhoto('ai-main', this)">
                                         </div>
                                     </div>
                             
@@ -920,31 +921,31 @@
                             </div>
                         
                         </div>
-                        <button class="nav-btn next" onclick="moveSlide('games-carousel', 1)">&#10095;</button>
+                        <button type="button" class="nav-btn next" aria-label="Next project" onclick="moveSlide('games-carousel', 1)">&#10095;</button>
                         
                         <div class="carousel-dots">
             
-                            <span class="dot featured active" onclick="currentSlide('games-carousel', 0)" data-title="10k+ Downloads"></span>
+                            <button type="button" class="dot featured active" onclick="currentSlide('games-carousel', 0)" data-title="10k+ Downloads" aria-label="Show project 1: Garbage Vacuumer"></button>
                             
-                            <span class="dot featured" onclick="currentSlide('games-carousel', 1)" data-title="$0.31 CPI"></span>
+                            <button type="button" class="dot featured" onclick="currentSlide('games-carousel', 1)" data-title="$0.31 CPI" aria-label="Show project 2: Shoot &amp; Cover"></button>
                             
-                            <span class="dot" onclick="currentSlide('games-carousel', 2)"></span>
+                            <button type="button" class="dot" onclick="currentSlide('games-carousel', 2)" aria-label="Show project 3: Sky Surfer"></button>
                             
-                            <span class="dot" onclick="currentSlide('games-carousel', 3)"></span>
+                            <button type="button" class="dot" onclick="currentSlide('games-carousel', 3)" aria-label="Show project 4: Tower Climber"></button>
                             
-                            <span class="dot" onclick="currentSlide('games-carousel', 4)"></span>
+                            <button type="button" class="dot" onclick="currentSlide('games-carousel', 4)" aria-label="Show project 5: Reach the Space"></button>
                             
-                            <span class="dot" onclick="currentSlide('games-carousel', 5)"></span>
+                            <button type="button" class="dot" onclick="currentSlide('games-carousel', 5)" aria-label="Show project 6: Castle Defender"></button>
                             
-                            <span class="dot" onclick="currentSlide('games-carousel', 6)"></span>
+                            <button type="button" class="dot" onclick="currentSlide('games-carousel', 6)" aria-label="Show project 7: The Arena"></button>
                             
-                            <span class="dot" onclick="currentSlide('games-carousel', 7)"></span>
+                            <button type="button" class="dot" onclick="currentSlide('games-carousel', 7)" aria-label="Show project 8: The Wizard"></button>
                             
-                            <span class="dot featured" onclick="currentSlide('games-carousel', 8)" data-title="Teknofest Demo + NextMind Featured"></span>
+                            <button type="button" class="dot featured" onclick="currentSlide('games-carousel', 8)" data-title="Teknofest Demo + NextMind Featured" aria-label="Show project 9: Platformer Game for NextMind"></button>
                             
-                            <span class="dot featured" onclick="currentSlide('games-carousel', 9)" data-title="NextMind Featured"></span>
+                            <button type="button" class="dot featured" onclick="currentSlide('games-carousel', 9)" data-title="NextMind Featured" aria-label="Show project 10: Tic Tac Toe With NextMind"></button>
                             
-                            <span class="dot" onclick="currentSlide('games-carousel', 10)"></span>
+                            <button type="button" class="dot" onclick="currentSlide('games-carousel', 10)" aria-label="Show project 11: Game Modelled by AI"></button>
                     
                         </div>
                     </div>
@@ -960,17 +961,17 @@
                         <div class="mobile-media-wrapper slide-gallery">
 
                             <div class="video-view media-view">
-                                <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/B28v0jwQiA4" frameborder="0" allowfullscreen></iframe>
+                                <iframe title="Video: Modeling Across Realities (MAR): Extending Desktop 3D Modeling with Augmented Reality" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/B28v0jwQiA4" frameborder="0" allowfullscreen></iframe>
                             </div>
 
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="mar-main-img-mobile" src="website-images/mar/mar-1.jpg" alt="Main view">
+                                    <img id="mar-main-img-mobile" src="website-images/mar/mar-1.jpg" alt="A 3D truck model floating in AR above the keyboard, in front of two monitors that show the same model">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/mar/mar-1.jpg" class="thumb active" onclick="switchPhoto('mar-main-img-mobile', this)">
-                                    <img src="website-images/mar/mar-2.jpg" class="thumb" onclick="switchPhoto('mar-main-img-mobile', this)">
-                                    <img src="website-images/mar/mar-3.jpg" class="thumb" onclick="switchPhoto('mar-main-img-mobile', this)">
+                                    <img src="website-images/mar/mar-1.jpg" alt="A 3D truck model floating in AR above the keyboard, in front of two monitors that show the same model" class="thumb active" onclick="switchPhoto('mar-main-img-mobile', this)">
+                                    <img src="website-images/mar/mar-2.jpg" alt="A cube in the desktop 3D software and the same cube shown larger in AR, both circled in red" class="thumb" onclick="switchPhoto('mar-main-img-mobile', this)">
+                                    <img src="website-images/mar/mar-3.jpg" alt="An AR menu with model information floating in the room, with a hand pointing at it" class="thumb" onclick="switchPhoto('mar-main-img-mobile', this)">
                                 </div>
                             </div>
 
@@ -998,17 +999,17 @@
                         <div class="mobile-media-wrapper slide-gallery">
 
                             <div class="video-view media-view">
-                                <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/CbKt0w4SDFM" frameborder="0" allowfullscreen></iframe>
+                                <iframe title="Video: Crossing Realities Has a Cost: Evaluating AR Second Screens for AI-Assisted Desktop Authoring" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/CbKt0w4SDFM" frameborder="0" allowfullscreen></iframe>
                             </div>
 
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="cr-main-img-mobile" src="website-images/crossing-realities/crossing-realities-1.jpg" alt="Main view">
+                                    <img id="cr-main-img-mobile" src="website-images/crossing-realities/crossing-realities-1.jpg" alt="An AR panel with a prompt box for the AI assistant, next to a desktop monitor, while the user types on the keyboard">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/crossing-realities/crossing-realities-1.jpg" class="thumb active" onclick="switchPhoto('cr-main-img-mobile', this)">
-                                    <img src="website-images/crossing-realities/crossing-realities-2.jpg" class="thumb" onclick="switchPhoto('cr-main-img-mobile', this)">
-                                    <img src="website-images/crossing-realities/crossing-realities-3.jpg" class="thumb" onclick="switchPhoto('cr-main-img-mobile', this)">
+                                    <img src="website-images/crossing-realities/crossing-realities-1.jpg" alt="An AR panel with a prompt box for the AI assistant, next to a desktop monitor, while the user types on the keyboard" class="thumb active" onclick="switchPhoto('cr-main-img-mobile', this)">
+                                    <img src="website-images/crossing-realities/crossing-realities-2.jpg" alt="System diagram: the AR app in Unity exchanges text and mouse events with a Python backend and the desktop workspace, which the user controls with keyboard and mouse" class="thumb" onclick="switchPhoto('cr-main-img-mobile', this)">
+                                    <img src="website-images/crossing-realities/crossing-realities-3.jpg" alt="An AR chat window with a question and the AI assistant's answer, next to a desktop monitor" class="thumb" onclick="switchPhoto('cr-main-img-mobile', this)">
                                 </div>
                             </div>
 
@@ -1036,20 +1037,20 @@
                         <div class="mobile-media-wrapper slide-gallery">
 
                             <div class="video-view media-view">
-                                <video class="main-media lazy-media" muted loop playsinline controls>
+                                <video aria-label="Video: Before hands disappear: Effect of early warning visual feedback method for hand tracking failures in virtual reality" class="main-media lazy-media" muted loop playsinline controls>
                                     <source data-src="website-videos/feedback-visual-video.mp4">
                                 </video>
                             </div>
         
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="p1-main-img-mobile" src="website-images/feedback-visual/feedback-1.png" alt="Main view">
+                                    <img id="p1-main-img-mobile" src="website-images/feedback-visual/feedback-1.png" alt="Two VR views of the hands: with a low risk and with a high risk of one hand hiding the other">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/feedback-visual/feedback-1.png" class="thumb active" onclick="switchPhoto('p1-main-img-mobile', this)">
-                                    <img src="website-images/feedback-visual/feedback-2.png" class="thumb" onclick="switchPhoto('p1-main-img-mobile', this)">
-                                    <img src="website-images/feedback-visual/feedback-3.png" class="thumb" onclick="switchPhoto('p1-main-img-mobile', this)">
-                                    <img src="website-images/feedback-visual/feedback-4.png" class="thumb" onclick="switchPhoto('p1-main-img-mobile', this)">
+                                    <img src="website-images/feedback-visual/feedback-1.png" alt="Two VR views of the hands: with a low risk and with a high risk of one hand hiding the other" class="thumb active" onclick="switchPhoto('p1-main-img-mobile', this)">
+                                    <img src="website-images/feedback-visual/feedback-2.png" alt="The three visual warnings: low light, hands not visible, and hands hiding each other" class="thumb" onclick="switchPhoto('p1-main-img-mobile', this)">
+                                    <img src="website-images/feedback-visual/feedback-3.png" alt="Two VR tasks that simulate the errors: hands hiding each other, and hands out of view" class="thumb" onclick="switchPhoto('p1-main-img-mobile', this)">
+                                    <img src="website-images/feedback-visual/feedback-4.png" alt="Where each of the three visual warnings appears in the VR scene" class="thumb" onclick="switchPhoto('p1-main-img-mobile', this)">
                                 </div>
                             </div>
         
@@ -1078,19 +1079,19 @@
                         <div class="mobile-media-wrapper slide-gallery">
                             
                             <div class="video-view media-view">
-                                <video class="main-media lazy-media" muted loop playsinline controls>
+                                <video aria-label="Video: Gaze Analysis in Early Warning Visual Feedback System" class="main-media lazy-media" muted loop playsinline controls>
                                     <source data-src="website-videos/feedback-gaze.mp4">
                                 </video>
                             </div>
         
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="p2-main-img-mobile" src="website-images/feedback-gaze/feedback-gaze-1.png" alt="Main view">
+                                    <img id="p2-main-img-mobile" src="website-images/feedback-gaze/feedback-gaze-1.png" alt="The VR sorting task: colored shapes in a tray, a second tray with the target places, and a counter of remaining objects">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/feedback-gaze/feedback-gaze-1.png" class="thumb active" onclick="switchPhoto('p2-main-img-mobile', this)">
-                                    <img src="website-images/feedback-gaze/feedback-gaze-2.png" class="thumb" onclick="switchPhoto('p2-main-img-mobile', this)">
-                                    <img src="website-images/feedback-gaze/feedback-gaze-3.png" class="thumb" onclick="switchPhoto('p2-main-img-mobile', this)">
+                                    <img src="website-images/feedback-gaze/feedback-gaze-1.png" alt="The VR sorting task: colored shapes in a tray, a second tray with the target places, and a counter of remaining objects" class="thumb active" onclick="switchPhoto('p2-main-img-mobile', this)">
+                                    <img src="website-images/feedback-gaze/feedback-gaze-2.png" alt="Timeline chart: the first look at the feedback came after 2.695 seconds and lasted 0.72 seconds" class="thumb" onclick="switchPhoto('p2-main-img-mobile', this)">
+                                    <img src="website-images/feedback-gaze/feedback-gaze-3.png" alt="Chart: the number of fixations falls from about 72 to almost zero as the feedback is repeated 15 times" class="thumb" onclick="switchPhoto('p2-main-img-mobile', this)">
                                 </div>
                             </div>
         
@@ -1119,17 +1120,17 @@
                         <div class="mobile-media-wrapper slide-gallery">
                             
                             <div class="video-view media-view">
-                                <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/N1DnMK9Q-sE" frameborder="0" allowfullscreen></iframe>
+                                <iframe title="Video: Object Speed Control with a Signed Distance Field" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/N1DnMK9Q-sE" frameborder="0" allowfullscreen></iframe>
                             </div>
         
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="p3-main-img-mobile" src="website-images/sdf/sdf-1.png" alt="Main view">
+                                    <img id="p3-main-img-mobile" src="website-images/sdf/sdf-1.png" alt="Six stages of moving a ring along a curved wire in VR, with the number of hits on a sign">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/sdf/sdf-1.png" class="thumb active" onclick="switchPhoto('p3-main-img-mobile', this)">
-                                    <img src="website-images/sdf/sdf-2.png" class="thumb" onclick="switchPhoto('p3-main-img-mobile', this)">
-                                    <img src="website-images/sdf/sdf-3.png" class="thumb" onclick="switchPhoto('p3-main-img-mobile', this)">
+                                    <img src="website-images/sdf/sdf-1.png" alt="Six stages of moving a ring along a curved wire in VR, with the number of hits on a sign" class="thumb active" onclick="switchPhoto('p3-main-img-mobile', this)">
+                                    <img src="website-images/sdf/sdf-2.png" alt="Close-up of the yellow ring around the curved wire in VR" class="thumb" onclick="switchPhoto('p3-main-img-mobile', this)">
+                                    <img src="website-images/sdf/sdf-3.png" alt="Chart: the speed factor rises from almost 0 to 1 as the distance grows to about 11 cm, then stays at 1" class="thumb" onclick="switchPhoto('p3-main-img-mobile', this)">
                                 </div>
                             </div>
         
@@ -1157,18 +1158,18 @@
                         <div class="mobile-media-wrapper slide-gallery">
                             
                             <div class="video-view media-view">
-                                <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/Ds8FF037uS4" frameborder="0" allowfullscreen></iframe>
+                                <iframe title="Video: MuscleNET: Smart Predictive Analysis for Muscular Activity" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/Ds8FF037uS4" frameborder="0" allowfullscreen></iframe>
                             </div>
         
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="p4-main-img-mobile" src="website-images/muscle-net/muscle-net-1.jpeg" alt="Main view">
+                                    <img id="p4-main-img-mobile" src="website-images/muscle-net/muscle-net-1.jpeg" alt="Award ceremony: people holding certificates on stage, one of them speaking into a microphone">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/muscle-net/muscle-net-1.jpeg" class="thumb active" onclick="switchPhoto('p4-main-img-mobile', this)">
-                                    <img src="website-images/muscle-net/muscle-net-2.jpeg" class="thumb" onclick="switchPhoto('p4-main-img-mobile', this)">
-                                    <img src="website-images/muscle-net/muscle-net-3.jpeg" class="thumb" onclick="switchPhoto('p4-main-img-mobile', this)">
-                                    <img src="website-images/muscle-net/muscle-net-4.jpeg" class="thumb" onclick="switchPhoto('p4-main-img-mobile', this)">
+                                    <img src="website-images/muscle-net/muscle-net-1.jpeg" alt="Award ceremony: people holding certificates on stage, one of them speaking into a microphone" class="thumb active" onclick="switchPhoto('p4-main-img-mobile', this)">
+                                    <img src="website-images/muscle-net/muscle-net-2.jpeg" alt="Circuit diagram: a MyoWare muscle sensor, a battery, a buzzer and a Bluetooth module connected to a microcontroller" class="thumb" onclick="switchPhoto('p4-main-img-mobile', this)">
+                                    <img src="website-images/muscle-net/muscle-net-3.jpeg" alt="Inside of the device: a battery and a wired circuit board in a black case" class="thumb" onclick="switchPhoto('p4-main-img-mobile', this)">
+                                    <img src="website-images/muscle-net/muscle-net-4.jpeg" alt="The circuit board with the Arduino Nano, the Bluetooth module and the buzzer" class="thumb" onclick="switchPhoto('p4-main-img-mobile', this)">
                                 </div>
                             </div>
         
@@ -1199,7 +1200,7 @@
         
                     <div class="mobile-project-card">
                         <div class="mobile-media-wrapper">
-                            <video class="main-media lazy-media" width="100%" muted loop playsinline controls>
+                            <video aria-label="Video: Garbage Vacuumer" class="main-media lazy-media" width="100%" muted loop playsinline controls>
                                 <source data-src="website-videos/garbage-vacuumer-video.mp4">
                             </video>
                         </div>
@@ -1233,7 +1234,7 @@
         
                     <div class="mobile-project-card">
                         <div class="mobile-media-wrapper">
-                            <video class="main-media lazy-media" width="100%" muted loop playsinline controls>
+                            <video aria-label="Video: Shoot &amp; Cover" class="main-media lazy-media" width="100%" muted loop playsinline controls>
                                 <source data-src="website-videos/shoot-and-cover-video.mp4">
                             </video>
                         </div>
@@ -1266,7 +1267,7 @@
         
                     <div class="mobile-project-card">
                         <div class="mobile-media-wrapper">
-                            <video class="main-media lazy-media" width="100%" muted loop playsinline controls>
+                            <video aria-label="Video: Sky Surfer" class="main-media lazy-media" width="100%" muted loop playsinline controls>
                                 <source data-src="website-videos/sky-surfer-video.mp4">
                             </video>
                         </div>
@@ -1299,7 +1300,7 @@
         
                     <div class="mobile-project-card">
                         <div class="mobile-media-wrapper">
-                            <video class="main-media lazy-media" width="100%" muted loop playsinline controls>
+                            <video aria-label="Video: Tower Climber" class="main-media lazy-media" width="100%" muted loop playsinline controls>
                                 <source data-src="website-videos/tower-climber-video.mp4">
                             </video>
                         </div>
@@ -1331,7 +1332,7 @@
         
                     <div class="mobile-project-card">
                         <div class="mobile-media-wrapper">
-                            <video class="main-media lazy-media" width="100%" muted loop playsinline controls>
+                            <video aria-label="Video: Reach the Space" class="main-media lazy-media" width="100%" muted loop playsinline controls>
                                 <source data-src="website-videos/reach-the-space-video.mp4">
                             </video>
                         </div>
@@ -1366,18 +1367,18 @@
                         <div class="mobile-media-wrapper slide-gallery">
                             
                             <div class="video-view media-view">
-                                <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/LmWDfNjuaUQ" frameborder="0" allowfullscreen></iframe>
+                                <iframe title="Video: Castle Defender" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/LmWDfNjuaUQ" frameborder="0" allowfullscreen></iframe>
                             </div>
         
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="g1-main-img-mobile" src="website-images/castle-defender/castle-defender-1.jpeg" alt="Main view">
+                                    <img id="g1-main-img-mobile" src="website-images/castle-defender/castle-defender-1.jpeg" alt="The ammo shop sign in the game, with weapons and prices">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/castle-defender/castle-defender-1.jpeg" class="thumb active" onclick="switchPhoto('g1-main-img-mobile', this)">
-                                    <img src="website-images/castle-defender/castle-defender-2.jpeg" class="thumb" onclick="switchPhoto('g1-main-img-mobile', this)">
-                                    <img src="website-images/castle-defender/castle-defender-3.jpeg" class="thumb" onclick="switchPhoto('g1-main-img-mobile', this)">
-                                    <img src="website-images/castle-defender/castle-defender-4.jpeg" class="thumb" onclick="switchPhoto('g1-main-img-mobile', this)">
+                                    <img src="website-images/castle-defender/castle-defender-1.jpeg" alt="The ammo shop sign in the game, with weapons and prices" class="thumb active" onclick="switchPhoto('g1-main-img-mobile', this)">
+                                    <img src="website-images/castle-defender/castle-defender-2.jpeg" alt="First-person view of aiming a red weapon near wooden barricades" class="thumb" onclick="switchPhoto('g1-main-img-mobile', this)">
+                                    <img src="website-images/castle-defender/castle-defender-3.jpeg" alt="First-person view of an explosion near a wooden tower" class="thumb" onclick="switchPhoto('g1-main-img-mobile', this)">
+                                    <img src="website-images/castle-defender/castle-defender-4.jpeg" alt="First-person view from the castle wall, with a soldier in green nearby" class="thumb" onclick="switchPhoto('g1-main-img-mobile', this)">
                                 </div>
                             </div>
         
@@ -1426,19 +1427,19 @@
                         <div class="mobile-media-wrapper slide-gallery">
                             
                             <div class="video-view media-view">
-                                <iframe class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/UW2Ix0SxIMY" frameborder="0" allowfullscreen></iframe>
+                                <iframe title="Video: The Arena" class="main-media lazy-media" width="100%" height="250" data-src="https://www.youtube.com/embed/UW2Ix0SxIMY" frameborder="0" allowfullscreen></iframe>
                             </div>
         
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="g2-main-img-mobile" src="website-images/the-arena/the-arena-1.png" alt="Main view">
+                                    <img id="g2-main-img-mobile" src="website-images/the-arena/the-arena-1.png" alt="The entrance of the arena at night, with torches and banners">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/the-arena/the-arena-1.png" class="thumb active" onclick="switchPhoto('g2-main-img-mobile', this)">
-                                    <img src="website-images/the-arena/the-arena-2.png" class="thumb" onclick="switchPhoto('g2-main-img-mobile', this)">
-                                    <img src="website-images/the-arena/the-arena-3.png" class="thumb" onclick="switchPhoto('g2-main-img-mobile', this)">
-                                    <img src="website-images/the-arena/the-arena-4.png" class="thumb" onclick="switchPhoto('g2-main-img-mobile', this)">
-                                    <img src="website-images/the-arena/the-arena-5.png" class="thumb" onclick="switchPhoto('g2-main-img-mobile', this)">
+                                    <img src="website-images/the-arena/the-arena-1.png" alt="The entrance of the arena at night, with torches and banners" class="thumb active" onclick="switchPhoto('g2-main-img-mobile', this)">
+                                    <img src="website-images/the-arena/the-arena-2.png" alt="Fighting an armored enemy with a glowing purple weapon" class="thumb" onclick="switchPhoto('g2-main-img-mobile', this)">
+                                    <img src="website-images/the-arena/the-arena-3.png" alt="An armored character in front of the wooden club building" class="thumb" onclick="switchPhoto('g2-main-img-mobile', this)">
+                                    <img src="website-images/the-arena/the-arena-4.png" alt="An armored character in the village outside the arena" class="thumb" onclick="switchPhoto('g2-main-img-mobile', this)">
+                                    <img src="website-images/the-arena/the-arena-5.png" alt="The market menu, with a shield and a blue sword to choose from" class="thumb" onclick="switchPhoto('g2-main-img-mobile', this)">
                                 </div>
                             </div>
         
@@ -1500,14 +1501,14 @@
         
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="g3-main-img-mobile" src="website-images/the-wizard/the-wizard-images-1.png" alt="Main view">
+                                    <img id="g3-main-img-mobile" src="website-images/the-wizard/the-wizard-images-1.png" alt="A fight in a dark cave, with balls of fire in the air">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/the-wizard/the-wizard-images-1.png" class="thumb active" onclick="switchPhoto('g3-main-img-mobile', this)">
-                                    <img src="website-images/the-wizard/the-wizard-images-2.png" class="thumb" onclick="switchPhoto('g3-main-img-mobile', this)">
-                                    <img src="website-images/the-wizard/the-wizard-images-3.png" class="thumb" onclick="switchPhoto('g3-main-img-mobile', this)">
-                                    <img src="website-images/the-wizard/the-wizard-images-4.png" class="thumb" onclick="switchPhoto('g3-main-img-mobile', this)">
-                                    <img src="website-images/the-wizard/the-wizard-images-5.png" class="thumb" onclick="switchPhoto('g3-main-img-mobile', this)">
+                                    <img src="website-images/the-wizard/the-wizard-images-1.png" alt="A fight in a dark cave, with balls of fire in the air" class="thumb active" onclick="switchPhoto('g3-main-img-mobile', this)">
+                                    <img src="website-images/the-wizard/the-wizard-images-2.png" alt="The wizard on a wooden bridge in a dark cave" class="thumb" onclick="switchPhoto('g3-main-img-mobile', this)">
+                                    <img src="website-images/the-wizard/the-wizard-images-3.png" alt="A fight in a dark cave, with purple crystals on the ground" class="thumb" onclick="switchPhoto('g3-main-img-mobile', this)">
+                                    <img src="website-images/the-wizard/the-wizard-images-4.png" alt="The wizard casting a spell with white sparks, between colored crystals" class="thumb" onclick="switchPhoto('g3-main-img-mobile', this)">
+                                    <img src="website-images/the-wizard/the-wizard-images-5.png" alt="The spell menu, titled Choose Wisely, with spells for the left and right mouse buttons" class="thumb" onclick="switchPhoto('g3-main-img-mobile', this)">
                                 </div>
                             </div>
         
@@ -1554,15 +1555,15 @@
                         <div class="mobile-media-wrapper slide-gallery">
                             <div class="image-view media-view">
                                 <div class="photo-viewer-main">
-                                    <img id="nm-main-img-mobile" src="website-images/teknofest-1.jpeg" alt="Main view">
+                                    <img id="nm-main-img-mobile" src="website-images/teknofest-1.jpeg" alt="A person playing the game at a Teknofest booth, with the game on two wall screens">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/teknofest-1.jpeg" class="thumb active" onclick="switchPhoto('nm-main-img-mobile', this)">
-                                    <img src="website-images/nextmind-blogpost.jpeg" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
-                                    <img src="website-images/nextmind-blogpost-2.jpeg" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
-                                    <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-1.png" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
-                                    <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-2.png" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
-                                    <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-3.png" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
+                                    <img src="website-images/teknofest-1.jpeg" alt="A person playing the game at a Teknofest booth, with the game on two wall screens" class="thumb active" onclick="switchPhoto('nm-main-img-mobile', this)">
+                                    <img src="website-images/nextmind-blogpost.jpeg" alt="NextMind blog post about Mucahit Gemici and the tic-tac-toe prototype" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
+                                    <img src="website-images/nextmind-blogpost-2.jpeg" alt="NextMind blog post about the platformer game, with download buttons for both games" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
+                                    <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-1.png" alt="The main character in a wheelchair, with a flying obstacle above" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
+                                    <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-2.png" alt="The main character in a wheelchair in front of a large dark cube with pink corners" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
+                                    <img src="website-images/platformer-game-for-nextmind/platformer-game-for-nextmind-3.png" alt="The main character in a wheelchair on a platform, with a large rock behind" class="thumb" onclick="switchPhoto('nm-main-img-mobile', this)">
                                 </div>
                             </div>
                         </div>
@@ -1600,12 +1601,12 @@
                         <div class="mobile-media-wrapper slide-gallery">
                             <div class="image-view media-view">
                                 <div class="photo-viewer-main">
-                                    <img id="ttt-main-img-mobile" src="website-images/nextmind-blogpost.jpeg" alt="Main view">
+                                    <img id="ttt-main-img-mobile" src="website-images/nextmind-blogpost.jpeg" alt="NextMind blog post about Mucahit Gemici and the tic-tac-toe prototype">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/nextmind-blogpost.jpeg" class="thumb active" onclick="switchPhoto('ttt-main-img-mobile', this)">
-                                    <img src="website-images/tic-tac-toe/tic-tac-toe-1.png" class="thumb" onclick="switchPhoto('ttt-main-img-mobile', this)">
-                                    <img src="website-images/tic-tac-toe/tic-tac-toe-2.png" class="thumb" onclick="switchPhoto('ttt-main-img-mobile', this)">
+                                    <img src="website-images/nextmind-blogpost.jpeg" alt="NextMind blog post about Mucahit Gemici and the tic-tac-toe prototype" class="thumb active" onclick="switchPhoto('ttt-main-img-mobile', this)">
+                                    <img src="website-images/tic-tac-toe/tic-tac-toe-1.png" alt="The tic-tac-toe board with two blue circles and two red crosses" class="thumb" onclick="switchPhoto('ttt-main-img-mobile', this)">
+                                    <img src="website-images/tic-tac-toe/tic-tac-toe-2.png" alt="The tic-tac-toe board after O wins" class="thumb" onclick="switchPhoto('ttt-main-img-mobile', this)">
                                 </div>
                             </div>
                         </div>
@@ -1642,19 +1643,19 @@
                         <div class="mobile-media-wrapper slide-gallery">
                             
                             <div class="video-view media-view">
-                                <video class="main-media lazy-media" muted loop playsinline controls>
+                                <video aria-label="Video: Game Modelled by AI" class="main-media lazy-media" muted loop playsinline controls>
                                     <source data-src="website-videos/game-modelled-by-ai.mp4" type="video/mp4">
                                 </video>
                             </div>
         
                             <div class="image-view media-view hidden-view">
                                 <div class="photo-viewer-main">
-                                    <img id="ai-main-mobile" src="website-images/game-modelled-by-ai/game-modelled-by-ai-2.png" alt="Main view">
+                                    <img id="ai-main-mobile" src="website-images/game-modelled-by-ai/game-modelled-by-ai-2.png" alt="The spaceship flying between floating objects modelled by AI">
                                 </div>
                                 <div class="photo-thumbnails">
-                                    <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-2.png" class="thumb active" onclick="switchPhoto('ai-main-mobile', this)">
-                                    <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-1.png" class="thumb" onclick="switchPhoto('ai-main-mobile', this)">
-                                    <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-3.png" class="thumb" onclick="switchPhoto('ai-main-mobile', this)">
+                                    <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-2.png" alt="The spaceship flying between floating objects modelled by AI" class="thumb active" onclick="switchPhoto('ai-main-mobile', this)">
+                                    <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-1.png" alt="A game character modelled by AI, with a greeting in Turkish" class="thumb" onclick="switchPhoto('ai-main-mobile', this)">
+                                    <img src="website-images/game-modelled-by-ai/game-modelled-by-ai-3.png" alt="The spaceship shooting an object, with an explosion" class="thumb" onclick="switchPhoto('ai-main-mobile', this)">
                                 </div>
                             </div>
         

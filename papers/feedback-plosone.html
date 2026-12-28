@@ -32,25 +32,26 @@
         </script>
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <link rel="stylesheet" href="../css/new_style_2.css?v=9">
-        <script src="../javascript/website-logic.js?v=9"></script>
+        <link rel="stylesheet" href="../css/new_style_2.css?v=10">
+        <script src="../javascript/website-logic.js?v=10"></script>
 
         <link rel="icon" type="image/png" href="../website-images/Icon.png">
         <link rel="apple-touch-icon" href="../website-images/Icon.png">
     </head>
 
     <body>
+        <a href="#main-content" class="skip-link">Skip to main content</a>
         <nav>
             <div class="nav-container">
                 <a href="../index.html" class="logo">
-                    <img src="../website-images/Icon.png" alt="Logo">
+                    <img src="../website-images/Icon.png" alt="">
                     Gemici
                 </a>
                 <div class="nav-right">
                     <ul>
                         <li><a href="../index.html">Home</a></li>
                         <li><a href="../experience.html">Experience</a></li>
-                        <li><a href="../publications.html" class="active">Publications</a></li>
+                        <li><a href="../publications.html" class="active" aria-current="page">Publications</a></li>
                         <li><a href="../projects.html">Projects</a></li>
                     </ul>
                     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme">
@@ -60,7 +61,7 @@
             </div>
         </nav>
 
-        <main class="narrow-content paper-page">
+        <main id="main-content" tabindex="-1" class="narrow-content paper-page">
             <article class="content-section publication-detail">
                 <div class="paper-video">
                     <video controls preload="metadata" playsinline aria-label="Video for Before hands disappear">
@@ -97,7 +98,7 @@
                             <i class="fas fa-copy" aria-hidden="true"></i><span class="cite-copy-label" aria-live="polite">Copy</span>
                         </button>
                     </div>
-                    <pre class="cite-bibtex"><code id="bibtex-gemici2025hands">@article{gemici2025hands,
+                    <pre class="cite-bibtex" tabindex="0" role="region" aria-label="BibTeX entry"><code id="bibtex-gemici2025hands">@article{gemici2025hands,
   title     = {Before hands disappear: Effect of early warning visual feedback method for hand tracking failures in virtual reality},
   author    = {Gemici, Mucahit and Phadnis, Vrushank and Batmaz, Anil Ufuk},
   journal   = {PLOS ONE},
